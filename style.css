@@ -86,14 +86,13 @@ time{opacity:.8}
 main.watching{width:min(90vw,79dvh);aspect-ratio:100/119}
 .watching #screen{display:block}
 .watching section{top:59cqw}
-.watching #queue{max-height:23cqw}
+.watching #queue{max-height:19.6cqw}
 #add{opacity:.85}
 @media(max-aspect-ratio:4/5){
  main.watching{width:min(92vw,49dvh);aspect-ratio:1/1.95}
  .watching section{zoom:1.65}
  .watching .controls{top:30%}
  .watching .info{top:66%}
- .watching #queue{max-height:19.6cqw}
  .watching .detail{display:none}
  .watching #artist{margin-bottom:1cqw}
 }

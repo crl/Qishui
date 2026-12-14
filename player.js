@@ -49,6 +49,7 @@ function select(next,start=true){
   index=(next+tracks.length)%tracks.length
   const track=tracks[index]
   byId('title').textContent=byId('title').title=track.title
+  if(!track.video && document.fullscreenElement===media) document.exitFullscreen()
   main.classList.toggle('watching',!!track.video)
   document.querySelector('.caption').textContent=track.video?'NOW WATCHING':'NOW LISTENING'
   byId('artist').textContent=track.video?'Local video':track.local?'Local music':'Kiln & Moss · Garden Hours'
