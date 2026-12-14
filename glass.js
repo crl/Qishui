@@ -1,8 +1,32 @@
 // Use a data URL so WebGL can sample the wallpaper even when opened via file://.
-document.body.style.backgroundImage = 'url(' + garden + ')'
+const picker = document.getElementById('wallpapers')
 const photo = new Image()
-photo.onload = () => initGlass(photo)
-photo.src = garden
+let updateGlass
+photo.onload = () => {
+  document.body.style.backgroundImage = 'url(' + photo.src + ')'
+  if (updateGlass) updateGlass()
+  else updateGlass = initGlass(photo)
+}
+function chooseScene(index) {
+  photo.src = wallpapers[index][1]
+  Array.from(picker.children).forEach((button,i) => button.setAttribute('aria-pressed',i===index))
+  try { localStorage.setItem('garden.scene',index) } catch {}
+}
+wallpapers.forEach(([name,url],index) => {
+  const button = document.createElement('button')
+  const label = document.createElement('span')
+  label.textContent = name
+  button.append(label)
+  button.style.backgroundImage = 'url(' + url + ')'
+  button.onclick = () => {
+    chooseScene(index)
+    picker.hidePopover()
+  }
+  picker.append(button)
+})
+let saved = 0
+try { saved = Number(localStorage.getItem('garden.scene')) } catch {}
+chooseScene(wallpapers[saved] ? saved : 0)
 
 function initGlass(image) {
   const canvas = document.querySelector('canvas')
@@ -78,7 +102,7 @@ function initGlass(image) {
     gl.viewport(0,0,canvas.width,canvas.height)
     gl.uniform2f(uniform('origin'),.5+(box.left-innerWidth/2)/sw,.5+(box.top-innerHeight/2)/sh)
     gl.uniform2f(uniform('scale'),box.width/sw,box.height/sh)
-    gl.uniform1i(uniform('portrait'),box.width<box.height)
+    gl.uniform1i(uniform('portrait'),matchMedia('(max-aspect-ratio:4/5)').matches)
     w = 192
     h = Math.round(w*box.height/box.width)
     current = new Float32Array(w*h)
@@ -134,5 +158,12 @@ function initGlass(image) {
   }
   resize()
   addEventListener('resize',resize)
+  new ResizeObserver(resize).observe(canvas)
   for(const type of ['pointermove','pointerdown']) canvas.parentElement.addEventListener(type,disturb)
+  return () => {
+    gl.activeTexture(gl.TEXTURE0)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+    gl.activeTexture(gl.TEXTURE1)
+    resize()
+  }
 }
