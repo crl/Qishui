@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garden Hours</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<canvas aria-hidden="true"></canvas>
+<section class="controls">
+<button id="open" title="打开本地音乐 (Ctrl+O)" aria-label="Open audio files"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+<input hidden type="file" id="files" accept="audio/*,.flac,.m4a,.ogg" multiple>
+<div id="clock">0:48</div>
+<input type="range" id="seek" max="232" value="48" step=".1" aria-label="Seek">
+<div class="times"><span id="elapsed">0:48</span><span id="remaining">−3:04</span></div>
+<div class="transport">
+<button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M11 5 3 12l8 7zm11 0-8 7 8 7z"/></svg></button>
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/><path d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+<button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M2 5v14l8-7zm11 0v14l8-7z"/></svg></button>
+</div>
+<div class="sound">
+<button id="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<label for="volume">Volume <span id="level">58%</span></label>
+<div id="hint" role="status">Every note lands on the glass</div>
+<input type="range" id="volume" value="58">
+</div>
+</section>
+<section class="info">
+<div class="caption">NOW LISTENING</div>
+<h1 id="title">Raked Light</h1>
+<div id="artist">Kiln &amp; Moss · Garden Hours</div>
+<div class="detail"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="7" r="1"/></svg>Den speakers</div>
+<div class="detail"><svg viewBox="0 0 24 24"><path d="M1 12h4l2-5 3 12 3-15 3 12 2-7 2 3h3"/></svg><span id="quality">MP3 · 80 kbps / 24 kHz</span></div>
+<div class="heading">Up next<button id="add" aria-label="Add local music" title="添加本地音乐">+</button></div>
+<div id="queue"></div>
+</section>
+</main>
+<audio></audio>
+<script src="assets/scene.js"></script>
+<script src="glass.js"></script>
+<script src="player.js"></script>
+</body></html>
