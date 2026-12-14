@@ -8,6 +8,10 @@ const tracks = ['Raked Light','Stone, Then Water','Moss Hours','Late Koi'].map((
   title, url:'assets/'+i+'.mp3', length:[232,246,198,167][i],
   cover:['assets/garden.png','assets/438.png','assets/491.png','assets/544.png'][i]
 }))
+tracks.splice(1,0,{
+  title:'闺蜜', video:true, format:'MP4', length:28,
+  url:'assets/guimi.mp4', cover:'assets/guimi.jpg'
+})
 let index = 0
 const time = n => Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 function drawQueue(){
@@ -21,7 +25,7 @@ function drawQueue(){
     img.alt=''
     img.src=track.cover
     const name=document.createElement('span')
-    name.textContent=row.title=track.title
+    name.textContent=row.title=track.video&&!track.local?track.title+' · 视频演示':track.title
     const duration=document.createElement('time')
     duration.textContent=track.length?time(track.length):'–:––'
     row.append(img,name,duration)
@@ -52,8 +56,8 @@ function select(next,start=true){
   if(!track.video && document.fullscreenElement===media) document.exitFullscreen()
   main.classList.toggle('watching',!!track.video)
   document.querySelector('.caption').textContent=track.video?'NOW WATCHING':'NOW LISTENING'
-  byId('artist').textContent=track.video?'Local video':track.local?'Local music':'Kiln & Moss · Garden Hours'
-  byId('quality').textContent=track.local?track.format:'MP3 · 80 kbps / 24 kHz'
+  byId('artist').textContent=track.video?(track.local?'Local video':'视频演示'):track.local?'Local music':'Kiln & Moss · Garden Hours'
+  byId('quality').textContent=track.format||'MP3 · 80 kbps / 24 kHz'
   byId('hint').textContent=track.video?'点击画面播放或暂停':'Every note lands on the glass'
   media.src=track.url
   if(!start) media.currentTime=48
