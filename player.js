@@ -60,7 +60,7 @@ function select(next,start=true){
   byId('quality').textContent=track.format||'MP3 · 80 kbps / 24 kHz'
   byId('hint').textContent=track.video?'点击画面播放或暂停':'Every note lands on the glass'
   media.src=track.url
-  if(!start) media.currentTime=48
+  media.currentTime=start?0:48
   drawQueue()
   queue.scrollTop=0
   position()
